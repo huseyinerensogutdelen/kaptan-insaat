@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaptan İnşaat | Konut, Taahhüt ve Kentsel Dönüşüm</title>
+    <meta name="description" content="Kaptan İnşaat Ankara merkezli konut projeleri, kentsel dönüşüm ve anahtar teslim taahhüt hizmetleri sunar.">
+    <meta name="keywords" content="Kaptan İnşaat, Ankara inşaat firması, kentsel dönüşüm, konut projeleri, müteahhitlik">
+    <meta name="robots" content="index, follow">
+
+    <!-- GTM HEAD KODU BURAYA GELECEK -->
+
+    <!-- Yerel SEO Bilgisi -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "GeneralContractor",
+      "name": "Kaptan İnşaat",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Mustafa Kemal Mah. Dumlupınar Blv. No:142",
+        "addressLocality": "Çankaya",
+        "addressRegion": "Ankara",
+        "addressCountry": "TR"
+      },
+      "telephone": "+90-312-472-34-65"
+    }
+    </script>
+
+    <style>
+        :root {
+            --koyu: #1b2430;
+            --turuncu: #d97706;
+            --acik-gri: #f4f5f7;
+            --metin: #2d3748;
+            --beyaz: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--metin);
+            background-color: var(--beyaz);
+            line-height: 1.6;
+        }
+
+        /* Üst Bilgi Barı */
+        .top-bar {
+            background-color: #111827;
+            color: #d1d5db;
+            font-size: 13px;
+            padding: 8px 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .rol-bilgi-cubugu {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .rol-rozet {
+            background-color: #374151;
+            color: #f9fafb;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .rol-rozet.admin-aktif {
+            background-color: var(--turuncu);
+            color: #fff;
+        }
+
+        /* Menü */
+        header {
+            background-color: var(--beyaz);
+            border-bottom: 1px solid #e5e7eb;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 78px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--koyu);
+        }
+
+        .logo-ikon {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+        }
+
+        .logo-yazi span {
+            display: block;
+            font-weight: 800;
+            font-size: 20px;
+            letter-spacing: 0.6px;
+            line-height: 1.1;
+            color: var(--koyu);
+        }
+
+        .logo-yazi small {
+            font-size: 11px;
+            color: var(--turuncu);
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        nav a, nav button {
+            text-decoration: none;
+            color: var(--koyu);
+            font-weight: 600;
+            font-size: 14px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        nav a:hover, nav button:hover {
+            color: var(--turuncu);
+        }
+
+        .btn-teklif {
+            background-color: var(--turuncu);
+            color: var(--beyaz) !important;
+            padding: 8px 14px;
+            border-radius: 4px;
+        }
+
+        .btn-teklif:hover {
+            background-color: #b45309;
+        }
+
+        .btn-panel {
+            border: 1.5px solid var(--koyu);
+            padding: 7px 13px;
+            border-radius: 4px;
+            color: var(--koyu);
+        }
+
+        .btn-panel:hover {
+            background-color: var(--koyu);
+            color: var(--beyaz) !important;
+        }
+
+        .btn-kayit {
+            background-color: var(--koyu);
+            color: var(--beyaz) !important;
+            padding: 8px 14px;
+            border-radius: 4px;
+        }
+
+        .btn-kayit:hover {
+            background-color: #2d3a4b;
+        }
+
+        /* Ana Giriş Alanı (Hero) */
+        .hero {
+            background: linear-gradient(rgba(17, 24, 39, 0.72), rgba(17, 24, 39, 0.78)),
+                        url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            color: var(--beyaz);
+            padding: 110px 0;
+        }
+
+        .hero-icerik {
+            max-width: 650px;
+        }
+
+        .hero-etiket {
+            background-color: var(--turuncu);
+            color: var(--beyaz);
+            font-size: 12px;
+            font-weight: bold;
+            padding: 5px 12px;
+            border-radius: 3px;
+            display: inline-block;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: #e5e7eb;
+            margin-bottom: 28px;
+        }
+
+        .hero-butonlar {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-ana {
+            background-color: var(--turuncu);
+            color: var(--beyaz);
+            text-decoration: none;
+            padding: 13px 26px;
+            border-radius: 4px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .btn-ikincil {
+            background-color: transparent;
+            color: var(--beyaz);
+            text-decoration: none;
+            padding: 13px 26px;
+            border-radius: 4px;
+            font-weight: bold;
+            border: 2px solid var(--beyaz);
+        }
+
+        .btn-ikincil:hover {
+            background-color: var(--beyaz);
+            color: var(--koyu);
+        }
+
+        /* Rakamlarla Biz Şeridi */
+        .istatistik-bar {
+            background-color: var(--koyu);
+            color: var(--beyaz);
+            padding: 32px 0;
+        }
+
+        .istatistik-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        .istatistik-kutu strong {
+            display: block;
+            font-size: 30px;
+            color: var(--turuncu);
+        }
+
+        .istatistik-kutu span {
+            font-size: 14px;
+            color: #d1d5db;
+        }
+
+        /* Genel Bölüm Ayarları */
+        section {
+            padding: 70px 0;
+        }
+
+        .baslik-alani {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .baslik-alani small {
+            color: var(--turuncu);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .baslik-alani h2 {
+            font-size: 30px;
+            color: var(--koyu);
+            margin-top: 6px;
+        }
+
+        /* Hakkımızda */
+        .hakkimizda-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hakkimizda-resim img {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            border-radius: 6px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+        }
+
+        .hakkimizda-yazi h3 {
+            font-size: 26px;
+            color: var(--koyu);
+            margin-bottom: 15px;
+        }
+
+        .hakkimizda-yazi p {
+            margin-bottom: 14px;
+            color: #4b5563;
+        }
+
+        .liste-madde {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .liste-madde li {
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--koyu);
+        }
+
+        .liste-madde li::before {
+            content: "▪ ";
+            color: var(--turuncu);
+            font-size: 18px;
+        }
+
+        /* Hizmetler */
+        .gri-bg {
+            background-color: var(--acik-gri);
+        }
+
+        .kart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 26px;
+        }
+
+        .hizmet-kart {
+            background-color: var(--beyaz);
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+            transition: transform 0.2s;
+        }
+
+        .hizmet-kart:hover {
+            transform: translateY(-4px);
+        }
+
+        .hizmet-kart img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .hizmet-icerik {
+            padding: 22px;
+        }
+
+        .hizmet-icerik h3 {
+            font-size: 19px;
+            color: var(--koyu);
+            margin-bottom: 10px;
+        }
+
+        .hizmet-icerik p {
+            font-size: 14px;
+            color: #4b5563;
+        }
+
+        /* Projeler */
+        .proje-kart {
+            background-color: var(--beyaz);
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .proje-resim {
+            position: relative;
+            height: 220px;
+        }
+
+        .proje-resim img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .durum-etiket {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background-color: var(--koyu);
+            color: var(--beyaz);
+            font-size: 12px;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 3px;
+        }
+
+        .durum-devam {
+            background-color: var(--turuncu);
+        }
+
+        .proje-bilgi {
+            padding: 20px;
+        }
+
+        .proje-bilgi h3 {
+            font-size: 18px;
+            color: var(--koyu);
+            margin-bottom: 6px;
+        }
+
+        .proje-bilgi p {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 10px;
+        }
+
+        .proje-detay {
+            font-size: 13px;
+            color: #374151;
+            border-top: 1px solid #f3f4f6;
+            padding-top: 10px;
+        }
+
+        /* Teklif ve İletişim Alanı */
+        .iletisim-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .form-kutusu {
+            background-color: var(--beyaz);
+            padding: 30px;
+            border-radius: 6px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .form-kutusu h3 {
+            margin-bottom: 8px;
+            color: var(--koyu);
+        }
+
+        .form-kutusu p {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 20px;
+        }
+
+        .alan {
+            margin-bottom: 15px;
+        }
+
+        .alan label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--koyu);
+        }
+
+        .alan input, .alan select, .alan textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .alan input:focus, .alan select:focus, .alan textarea:focus {
+            outline: none;
+            border-color: var(--turuncu);
+        }
+
+        .bilgi-kutusu h3 {
+            font-size: 22px;
+            color: var(--koyu);
+            margin-bottom: 15px;
+        }
+
+        .bilgi-satir {
+            margin-bottom: 14px;
+            font-size: 15px;
+        }
+
+        .bilgi-satir strong {
+            display: block;
+            color: var(--koyu);
+        }
+
+        .iletisim-kanallar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+        }
+
+        .kanal-btn {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .kanal-wp {
+            background-color: #16a34a;
+            color: #fff;
+        }
+
+        .kanal-ig {
+            background-color: #1b2430;
+            color: #fff;
+        }
+
+        .harita-cerceve {
+            margin-top: 18px;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #d1d5db;
+        }
+
+        #onay-mesaji {
+            display: none;
+            margin-top: 15px;
+            padding: 12px;
+            background-color: #ecfdf5;
+            border: 1px solid #10b981;
+            color: #065f46;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        /* =========================================================
+           GİRİŞ & KAYIT MODALI VE PANEL STİLLERİ
+           ========================================================= */
+        .modal-arkaplan {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(17, 24, 39, 0.7);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-arkaplan.acik {
+            display: flex;
+        }
+
+        .modal-kutu {
+            background: #fff;
+            width: 100%;
+            max-width: 410px;
+            border-radius: 8px;
+            padding: 28px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+            position: relative;
+        }
+
+        .modal-kapat {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            background: none;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+            color: #6b7280;
+        }
+
+        .hata-mesaji {
+            display: none;
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 9px 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+
+        .modal-alt-gecis {
+            margin-top: 14px;
+            text-align: center;
+            font-size: 13px;
+            color: #4b5563;
+        }
+
+        .modal-alt-gecis a {
+            color: var(--turuncu);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        /* Panel Görünümü (Admin & Müşteri) */
+        #panel-alani {
+            display: none;
+            background-color: #f3f4f6;
+            min-height: 75vh;
+            padding: 50px 0;
+        }
+
+        .panel-ust {
+            background: #fff;
+            padding: 22px 26px;
+            border-radius: 6px;
+            border: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 25px;
+        }
+
+        .panel-kart {
+            background: #fff;
+            padding: 24px;
+            border-radius: 6px;
+            border: 1px solid #e5e7eb;
+            overflow-x: auto;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px 14px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th {
+            background-color: #f9fafb;
+            color: var(--koyu);
+            font-weight: 700;
+        }
+
+        .durum-badge {
+            padding: 3px 9px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .durum-bekliyor { background: #fef3c7; color: #92400e; }
+        .durum-incelendi { background: #dbeafe; color: #1e40af; }
+        .durum-tamam { background: #d1fae5; color: #065f46; }
+
+        .islem-select {
+            padding: 5px 8px;
+            border-radius: 4px;
+            border: 1px solid #d1d5db;
+            font-size: 13px;
+        }
+
+        .sil-btn {
+            background: #fee2e2;
+            color: #991b1b;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 6px;
+        }
+
+        /* Alt Bilgi (Footer) */
+        footer {
+            background-color: #111827;
+            color: #9ca3af;
+            padding: 45px 0 25px;
+            font-size: 14px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        footer h4 {
+            color: var(--beyaz);
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        footer ul {
+            list-style: none;
+        }
+
+        footer ul li {
+            margin-bottom: 8px;
+        }
+
+        footer a {
+            color: #9ca3af;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: var(--turuncu);
+        }
+
+        .alt-cizgi {
+            border-top: 1px solid #1f2937;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        @media (max-width: 900px) {
+            nav ul { gap: 8px; }
+            .gizle-mobil { display: none; }
+            .hero h1 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- GTM BODY KODU BURAYA GELECEK -->
+
+    <!-- Üst İletişim ve Aktif Rol Barı -->
+    <div class="top-bar">
+        <div class="container">
+            <div>Mustafa Kemal Mah. Çankaya / Ankara • Tel: 0 (312) 472 34 65</div>
+            <div class="rol-bilgi-cubugu">
+                <span>Oturum Rolü:</span>
+                <span id="aktifRolRozet" class="rol-rozet">Ziyaretçi (guest)</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Üst Menü -->
+    <header>
+        <div class="container nav-wrap">
+            <a href="#" onclick="siteyeDon()" class="logo">
+                <svg class="logo-ikon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="64" height="64" rx="10" fill="#1b2430"/>
+                    <path d="M12 28L32 13L52 28" stroke="#d97706" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="17" y="30" width="7" height="22" rx="1.5" fill="#ffffff"/>
+                    <rect x="28.5" y="23" width="7" height="29" rx="1.5" fill="#d97706"/>
+                    <rect x="40" y="30" width="7" height="22" rx="1.5" fill="#ffffff"/>
+                    <rect x="13" y="50" width="38" height="3.5" rx="1.5" fill="#d97706"/>
+                </svg>
+                <div class="logo-yazi">
+                    <span>KAPTAN İNŞAAT</span>
+                    <small>Yapı & Taahhüt</small>
+                </div>
+            </a>
+
+            <nav>
+                <ul>
+                    <li class="gizle-mobil"><a href="#hakkimizda" onclick="siteyeDon()">Hakkımızda</a></li>
+                    <li class="gizle-mobil"><a href="#hizmetler" onclick="siteyeDon()">Hizmetlerimiz</a></li>
+                    <li class="gizle-mobil"><a href="#projeler" onclick="siteyeDon()">Projelerimiz</a></li>
+                    <li class="gizle-mobil"><a href="#iletisim" onclick="siteyeDon()">İletişim</a></li>
+                    <li class="gizle-mobil"><a href="#teklif-alani" onclick="siteyeDon()" class="btn-teklif">Teklif Al</a></li>
+                    <li id="navGirisLi"><button type="button" id="girisModalAcBtn" class="btn-panel" onclick="girisModalAc()">Giriş Yap</button></li>
+                    <li id="navKayitLi"><button type="button" id="kayitModalAcBtn" class="btn-kayit" onclick="kayitModalAc()">Kayıt Ol</button></li>
+                    <li id="navPanelLi" style="display:none;"><button type="button" id="panelGitBtn" class="btn-panel" onclick="paneliAc()">Panelim</button></li>
+                    <li id="navCikisLi" style="display:none;"><button type="button" id="cikisYapBtn" style="color:#dc2626;" onclick="cikisYap()">Çıkış</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         1. ANA WEB SİTESİ İÇERİĞİ
+         ========================================================= -->
+    <div id="ana-site-icerik">
+        <!-- Giriş Görseli ve Başlık -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-icerik">
+                    <span class="hero-etiket">Ankara'nın Güvenilir Yapı Markası</span>
+                    <h1>Sağlam Temeller Üzerinde Modern Yaşam Alanları</h1>
+                    <p>Kaptan İnşaat olarak konut projeleri, kentsel dönüşüm ve anahtar teslim ticari yapılarda mühendislik standartlarından ödün vermeden hizmet veriyoruz.</p>
+                    <div class="hero-butonlar">
+                        <a href="#projeler" id="hero-projeler-btn" class="btn-ana">Projelerimizi İnceleyin</a>
+                        <a href="#teklif-alani" id="hero-teklif-btn" class="btn-ikincil">Ücretsiz Keşif İsteyin</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- İstatistik Şeridi -->
+        <div class="istatistik-bar">
+            <div class="container istatistik-grid">
+                <div class="istatistik-kutu">
+                    <strong>14 Yıl</strong>
+                    <span>Sektör Tecrübesi</span>
+                </div>
+                <div class="istatistik-kutu">
+                    <strong>38 Proje</strong>
+                    <span>Başarıyla Tamamlanan</span>
+                </div>
+                <div class="istatistik-kutu">
+                    <strong>950+</strong>
+                    <span>Teslim Edilen Konut</span>
+                </div>
+                <div class="istatistik-kutu">
+                    <strong>%100</strong>
+                    <span>Yönetmeliğe Tam Uyum</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hakkımızda Bölümü -->
+        <section id="hakkimizda">
+            <div class="container hakkimizda-grid">
+                <div class="hakkimizda-resim">
+                    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=900&q=80" alt="Kaptan İnşaat Şantiye ve Mühendislik">
+                </div>
+                <div class="hakkimizda-yazi">
+                    <small style="color:#d97706; font-weight:bold;">HAKKIMIZDA</small>
+                    <h3>Mühendislik Disiplini ve Zamanında Teslim</h3>
+                    <p>2012 yılında Ankara'da kurulan Kaptan İnşaat, konut ve ticari yapı alanında kaliteli malzeme ve doğru mühendislik çözümlerini bir araya getirmektedir.</p>
+                    <p>Zemin etüdünden kaba inşaata, ince işçilikten çevre düzenlemesine kadar tüm aşamaları kendi teknik ekibimizle yakından takip ediyoruz.</p>
+                    <ul class="liste-madde">
+                        <li>Güncel Deprem Yönetmeliğine Uygun Statik Proje</li>
+                        <li>Noter Sözleşmeli ve Garantili Teslim Süresi</li>
+                        <li>Kentsel Dönüşümde Ücretsiz Ön Değerlendirme</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hizmetlerimiz Bölümü -->
+        <section id="hizmetler" class="gri-bg">
+            <div class="container">
+                <div class="baslik-alani">
+                    <small>Neler Yapıyoruz?</small>
+                    <h2>Faaliyet Alanlarımız</h2>
+                </div>
+
+                <div class="kart-grid">
+                    <div class="hizmet-kart">
+                        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80" alt="Konut Projeleri">
+                        <div class="hizmet-icerik">
+                            <h3>Konut ve Site Projeleri</h3>
+                            <p>Aile yaşamına uygun, geniş peyzaj alanlı, otoparklı ve modern mimariye sahip konut projeleri inşa ediyoruz.</p>
+                        </div>
+                    </div>
+
+                    <div class="hizmet-kart">
+                        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80" alt="Kentsel Dönüşüm">
+                        <div class="hizmet-icerik">
+                            <h3>Kentsel Dönüşüm</h3>
+                            <p>Eski ve riskli binalarınızı hak sahipleriyle şeffaf anlaşmalar yaparak depreme dayanıklı modern yapılara dönüştürüyoruz.</p>
+                        </div>
+                    </div>
+
+                    <div class="hizmet-kart">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" alt="Ticari Yapılar">
+                        <div class="hizmet-icerik">
+                            <h3>Ticari Yapı ve Taahhüt</h3>
+                            <p>İş merkezleri, mağazalar ve ofis binaları için anahtar teslim inşaat ve proje yönetimi hizmeti sunuyoruz.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projelerimiz Bölümü -->
+        <section id="projeler">
+            <div class="container">
+                <div class="baslik-alani">
+                    <small>Portföyümüz</small>
+                    <h2>Öne Çıkan Projelerimiz</h2>
+                </div>
+
+                <div class="kart-grid">
+                    <div class="proje-kart">
+                        <div class="proje-resim">
+                            <span class="durum-etiket">Tamamlandı</span>
+                            <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80" alt="Kaptan Vadi Konutları">
+                        </div>
+                        <div class="proje-bilgi">
+                            <h3>Kaptan Vadi Konutları</h3>
+                            <p>Çankaya / Ankara</p>
+                            <div class="proje-detay">3+1 ve 4+1 Daire Seçenekleri • 48 Bağımsız Bölüm</div>
+                        </div>
+                    </div>
+
+                    <div class="proje-kart">
+                        <div class="proje-resim">
+                            <span class="durum-etiket durum-devam">Devam Ediyor</span>
+                            <img src="https://images.unsplash.com/photo-1590644365607-1c5a519a7a37?auto=format&fit=crop&w=800&q=80" alt="Kaptan İş Merkezi">
+                        </div>
+                        <div class="proje-bilgi">
+                            <h3>Kaptan Plaza İş Merkezi</h3>
+                            <p>Söğütözü / Ankara</p>
+                            <div class="proje-detay">18 Katlı Ofis Binası • Kapalı Otopark</div>
+                        </div>
+                    </div>
+
+                    <div class="proje-kart">
+                        <div class="proje-resim">
+                            <span class="durum-etiket">Satışta</span>
+                            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Kaptan İncek Evleri">
+                        </div>
+                        <div class="proje-bilgi">
+                            <h3>Kaptan İncek Villaları</h3>
+                            <p>İncek / Ankara</p>
+                            <div class="proje-detay">Müstakil Bahçeli 16 Villa • Akıllı Ev Sistemi</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- İletişim ve Teklif Formu -->
+        <section id="iletisim" class="gri-bg">
+            <div class="container iletisim-grid" id="teklif-alani">
+                <div class="form-kutusu">
+                    <h3>Ücretsiz Keşif ve Teklif Formu</h3>
+                    <p>Projelerimiz hakkında bilgi almak veya arsanız/binanız için teklif istemek için formu doldurabilirsiniz.</p>
+
+                    <form id="teklifFormu">
+                        <div class="alan">
+                            <label for="adSoyad">Adınız Soyadınız</label>
+                            <input type="text" id="adSoyad" required placeholder="Ad Soyad">
+                        </div>
+
+                        <div class="alan">
+                            <label for="epostaForm">E-posta Adresiniz</label>
+                            <input type="email" id="epostaForm" required placeholder="ornek@mail.com">
+                        </div>
+
+                        <div class="alan">
+                            <label for="telefon">Telefon Numaranız</label>
+                            <input type="tel" id="telefon" required placeholder="05XX XXX XX XX">
+                        </div>
+
+                        <div class="alan">
+                            <label for="konu">İlgilendiğiniz Hizmet</label>
+                            <select id="konu">
+                                <option value="Konut Satın Alma">Konut Satın Alma</option>
+                                <option value="Kentsel Dönüşüm">Kentsel Dönüşüm</option>
+                                <option value="Kat Karşılığı Arsa">Kat Karşılığı Arsa</option>
+                                <option value="Anahtar Teslim İnşaat">Anahtar Teslim İnşaat</option>
+                            </select>
+                        </div>
+
+                        <div class="alan">
+                            <label for="mesaj">Notunuz</label>
+                            <textarea id="mesaj" rows="3" placeholder="Proje veya arsa bilgisi yazabilirsiniz..."></textarea>
+                        </div>
+
+                        <button type="submit" id="formGonderBtn" class="btn-ana" style="width:100%;">Talebi Gönder</button>
+                    </form>
+
+                    <div id="onay-mesaji">Talebiniz tarafımıza ulaştı. Panel üzerinden talep durumunu takip edebilirsiniz.</div>
+                </div>
+
+                <div class="bilgi-kutusu">
+                    <h3>İletişim Bilgilerimiz</h3>
+                    <div class="bilgi-satir">
+                        <strong>Merkez Ofis Adresi:</strong>
+                        Mustafa Kemal Mah. Dumlupınar Blv. No:142 Çankaya / Ankara
+                    </div>
+                    <div class="bilgi-satir">
+                        <strong>Sabit Telefon:</strong>
+                        <a href="tel:+903124723465" id="telLink" style="color:#d97706; text-decoration:none; font-weight:bold;">0 (312) 472 34 65</a>
+                    </div>
+                    <div class="bilgi-satir">
+                        <strong>Satış & Şantiye Hattı:</strong>
+                        <a href="tel:+905326482914" id="cepLink" style="color:#1b2430; text-decoration:none; font-weight:600;">0 (532) 648 29 14</a>
+                    </div>
+                    <div class="bilgi-satir">
+                        <strong>E-posta Adresi:</strong>
+                        <a href="mailto:info@kaptaninsaat.com.tr" style="color:#2d3748; text-decoration:none;">info@kaptaninsaat.com.tr</a>
+                    </div>
+                    <div class="bilgi-satir">
+                        <strong>Çalışma Saatleri:</strong>
+                        Pazartesi - Cumartesi: 08:30 - 18:30
+                    </div>
+
+                    <div class="iletisim-kanallar">
+                        <a href="https://wa.me/905326482914" target="_blank" id="iletisimWpBtn" class="kanal-btn kanal-wp">WhatsApp'tan Yazın</a>
+                        <a href="https://instagram.com" target="_blank" id="iletisimIgBtn" class="kanal-btn kanal-ig">Instagram Sayfamız</a>
+                    </div>
+
+                    <div class="harita-cerceve">
+                        <iframe 
+                            src="https://www.google.com/maps?q=Cankaya,Ankara&output=embed" 
+                            width="100%" 
+                            height="200" 
+                            style="border:0;" 
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- =========================================================
+         2. ROL BAZLI PANEL ALANI (ADMİN PANELİ & KULLANICI PANELİ)
+         ========================================================= -->
+    <section id="panel-alani">
+        <div class="container">
+            <div class="panel-ust">
+                <div>
+                    <h2 id="panelBaslik" style="font-size:24px; color:#1b2430;">Yönetim Paneli</h2>
+                    <p id="panelAltBaslik" style="font-size:14px; color:#6b7280;">Hoş geldiniz.</p>
+                </div>
+                <div style="display:flex; gap:10px;">
+                    <button type="button" class="btn-panel" onclick="siteyeDon()">← Ana Sayfaya Dön</button>
+                    <button type="button" class="btn-ana" style="padding:9px 16px;" onclick="cikisYap()">Çıkış Yap</button>
+                </div>
+            </div>
+
+            <!-- ADMIN PANELİ GÖRÜNÜMÜ -->
+            <div id="admin-gorunumu" style="display:none;">
+                <div class="istatistik-grid" style="margin-bottom:25px;">
+                    <div class="panel-kart" style="text-align:center;">
+                        <strong id="statToplam" style="font-size:28px; color:#1b2430;">0</strong>
+                        <div style="font-size:13px; color:#6b7280;">Toplam Gelen Talep</div>
+                    </div>
+                    <div class="panel-kart" style="text-align:center;">
+                        <strong id="statBekleyen" style="font-size:28px; color:#d97706;">0</strong>
+                        <div style="font-size:13px; color:#6b7280;">Bekleyen Talepler</div>
+                    </div>
+                    <div class="panel-kart" style="text-align:center;">
+                        <strong id="statUye" style="font-size:28px; color:#2563eb;">0</strong>
+                        <div style="font-size:13px; color:#6b7280;">Kayıtlı Müşteri Sayısı</div>
+                    </div>
+                </div>
+
+                <div class="panel-kart">
+                    <h3 style="margin-bottom:6px; color:#1b2430;">Gelen Müşteri Keşif ve Teklif Talepleri</h3>
+                    <p style="font-size:13px; color:#6b7280;">Web sitesi üzerinden gönderilen tüm formlar burada listelenir. Durum güncelleyebilir veya kayıt silebilirsiniz.</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tarih</th>
+                                <th>Ad Soyad</th>
+                                <th>E-posta / Telefon</th>
+                                <th>Hizmet Türü</th>
+                                <th>Not</th>
+                                <th>Durum</th>
+                                <th>Yönetici İşlemi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminTalepTablosu"></tbody>
+                    </table>
+                </div>
+
+                <div class="panel-kart">
+                    <h3 style="margin-bottom:6px; color:#1b2430;">Sisteme Kayıtlı Üyeler</h3>
+                    <p style="font-size:13px; color:#6b7280;">Kayıt Ol formundan hesap oluşturan kullanıcılar.</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ad Soyad</th>
+                                <th>E-posta Adresi</th>
+                                <th>Telefon</th>
+                                <th>Rol</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminUyeTablosu"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- DÜZ KULLANICI PANELİ GÖRÜNÜMÜ -->
+            <div id="kullanici-gorunumu" style="display:none;">
+                <div class="panel-kart">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                        <div>
+                            <h3 style="color:#1b2430;">Oluşturduğum Keşif ve Teklif Talepleri</h3>
+                            <p style="font-size:13px; color:#6b7280;">Kaptan İnşaat'a gönderdiğiniz başvuruların güncel durumunu buradan takip edebilirsiniz.</p>
+                        </div>
+                        <button type="button" class="btn-ana" style="padding:9px 16px;" onclick="yeniTalepIcinGit()">+ Yeni Teklif Talebi Oluştur</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tarih</th>
+                                <th>Hizmet Türü</th>
+                                <th>Telefon</th>
+                                <th>Notunuz</th>
+                                <th>Başvuru Durumu</th>
+                            </tr>
+                        </thead>
+                        <tbody id="kullaniciTalepTablosu"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         3. TEK GİRİŞ MODALI (HEM MÜŞTERİ HEM ADMIN BURADAN GİRER)
+         ========================================================= -->
+    <div id="girisModal" class="modal-arkaplan">
+        <div class="modal-kutu">
+            <button type="button" class="modal-kapat" onclick="modalKapat('girisModal')">×</button>
+            <h3 style="margin-bottom:6px; color:#1b2430;">Giriş Yap</h3>
+            <p style="font-size:13px; color:#6b7280; margin-bottom:16px;">Hesabınıza giriş yaparak taleplerinizi yönetebilirsiniz.</p>
+
+            <div id="girisHata" class="hata-mesaji"></div>
+
+            <form id="ortakGirisFormu">
+                <div class="alan">
+                    <label for="girisKullanici">E-posta veya Kullanıcı Adı</label>
+                    <input type="text" id="girisKullanici" required placeholder="E-posta adresiniz veya kullanıcı adınız">
+                </div>
+                <div class="alan">
+                    <label for="girisSifre">Şifre</label>
+                    <input type="password" id="girisSifre" required placeholder="Şifreniz">
+                </div>
+                <button type="submit" id="girisSubmitBtn" class="btn-ana" style="width:100%;">Giriş Yap</button>
+            </form>
+
+            <div class="modal-alt-gecis">
+                Henüz hesabınız yok mu? <a href="#" onclick="kayitModalAc(); return false;">Hemen Kayıt Olun</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         4. KAYIT OL MODALI (YENİ MÜŞTERİ KAYDI)
+         ========================================================= -->
+    <div id="kayitModal" class="modal-arkaplan">
+        <div class="modal-kutu">
+            <button type="button" class="modal-kapat" onclick="modalKapat('kayitModal')">×</button>
+            <h3 style="margin-bottom:6px; color:#1b2430;">Yeni Hesap Oluştur</h3>
+            <p style="font-size:13px; color:#6b7280; margin-bottom:16px;">Teklif taleplerinizi takip etmek için ücretsiz üye olun.</p>
+
+            <div id="kayitHata" class="hata-mesaji"></div>
+
+            <form id="kayitOlFormu">
+                <div class="alan">
+                    <label for="kayitAd">Adınız Soyadınız</label>
+                    <input type="text" id="kayitAd" required placeholder="Örn: Burak Yılmaz">
+                </div>
+                <div class="alan">
+                    <label for="kayitEposta">E-posta Adresi</label>
+                    <input type="email" id="kayitEposta" required placeholder="ornek@mail.com">
+                </div>
+                <div class="alan">
+                    <label for="kayitTelefon">Telefon Numarası</label>
+                    <input type="tel" id="kayitTelefon" required placeholder="05XX XXX XX XX">
+                </div>
+                <div class="alan">
+                    <label for="kayitSifre">Şifre Belirleyin</label>
+                    <input type="password" id="kayitSifre" required placeholder="En az 4 karakter">
+                </div>
+                <button type="submit" id="kayitSubmitBtn" class="btn-ana" style="width:100%; background:#1b2430;">Kayıt Ol ve Giriş Yap</button>
+            </form>
+
+            <div class="modal-alt-gecis">
+                Zaten üye misiniz? <a href="#" onclick="girisModalAc(); return false;">Giriş Yapın</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alt Bilgi -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+                        <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="64" height="64" rx="10" fill="#1f2937"/>
+                            <path d="M12 28L32 13L52 28" stroke="#d97706" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <rect x="17" y="30" width="7" height="22" rx="1.5" fill="#ffffff"/>
+                            <rect x="28.5" y="23" width="7" height="29" rx="1.5" fill="#d97706"/>
+                            <rect x="40" y="30" width="7" height="22" rx="1.5" fill="#ffffff"/>
+                            <rect x="13" y="50" width="38" height="3.5" rx="1.5" fill="#d97706"/>
+                        </svg>
+                        <h4 style="margin-bottom:0;">Kaptan İnşaat</h4>
+                    </div>
+                    <p>Güvenli, modern ve estetik yapılar inşa ederek şehrin geleceğine değer katıyoruz.</p>
+                </div>
+                <div>
+                    <h4>Hızlı Bağlantılar</h4>
+                    <ul>
+                        <li><a href="#hakkimizda" onclick="siteyeDon()">Hakkımızda</a></li>
+                        <li><a href="#hizmetler" onclick="siteyeDon()">Hizmetlerimiz</a></li>
+                        <li><a href="#projeler" onclick="siteyeDon()">Projelerimiz</a></li>
+                        <li><a href="#iletisim" onclick="siteyeDon()">İletişim</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>İletişim & Sosyal Medya</h4>
+                    <ul>
+                        <li>Tel: 0 (312) 472 34 65</li>
+                        <li>GSM: 0 (532) 648 29 14</li>
+                        <li><a href="https://instagram.com" target="_blank" id="igLink">Instagram Sayfamız</a></li>
+                        <li><a href="https://wa.me/905326482914" target="_blank" id="wpLink">WhatsApp İletişim Hattı</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="alt-cizgi">
+                © 2026 Kaptan İnşaat Yapı ve Taahhüt Ltd. Şti. Tüm Hakları Saklıdır.
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         JAVASCRIPT: KAYIT OL, TEK GİRİŞ EKRANI, ROL YÖNETİMİ VE GTM
+         ========================================================= -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        // Varsayılan Örnek Talepler
+        var varsayilanTalepler = [
+            {
+                id: 101,
+                tarih: "08.12.2026",
+                adSoyad: "Mehmet Demir",
+                eposta: "mehmet.demir@gmail.com",
+                telefon: "0535 418 72 90",
+                konu: "Kentsel Dönüşüm",
+                mesaj: "Çankaya'daki 12 daireli apartmanımız için ön keşif istiyoruz.",
+                durum: "İncelendi"
+            },
+            {
+                id: 102,
+                tarih: "09.12.2026",
+                adSoyad: "Ayşe Kaya",
+                eposta: "ayse.kaya@gmail.com",
+                telefon: "0542 894 16 35",
+                konu: "Konut Satın Alma",
+                mesaj: "Kaptan İncek Villaları için fiyat listesi alabilir miyim?",
+                durum: "Bekliyor"
+            }
+        ];
+
+        // Varsayılan Örnek Üyeler
+        var varsayilanUyeler = [
+            {
+                adSoyad: "Mehmet Demir",
+                eposta: "mehmet.demir@gmail.com",
+                telefon: "0535 418 72 90",
+                sifre: "1234"
+            }
+        ];
+
+        function talepleriGetir() {
+            var kayitli = localStorage.getItem('kaptan_talepler');
+            if (!kayitli) {
+                localStorage.setItem('kaptan_talepler', JSON.stringify(varsayilanTalepler));
+                return varsayilanTalepler;
+            }
+            return JSON.parse(kayitli);
+        }
+
+        function talepleriKaydet(liste) {
+            localStorage.setItem('kaptan_talepler', JSON.stringify(liste));
+        }
+
+        function uyeleriGetir() {
+            var kayitli = localStorage.getItem('kaptan_uyeler');
+            if (!kayitli) {
+                localStorage.setItem('kaptan_uyeler', JSON.stringify(varsayilanUyeler));
+                return varsayilanUyeler;
+            }
+            return JSON.parse(kayitli);
+        }
+
+        function uyeleriKaydet(liste) {
+            localStorage.setItem('kaptan_uyeler', JSON.stringify(liste));
+        }
+
+        // Rol Güncelleme ve GTM dataLayer Aktarımı
+        function rolGuncelle(yeniRol, kullaniciAdi, eposta) {
+            localStorage.setItem('kaptan_aktif_rol', yeniRol);
+            localStorage.setItem('kaptan_aktif_ad', kullaniciAdi || '');
+            localStorage.setItem('kaptan_aktif_eposta', eposta || '');
+
+            window.dataLayer.push({
+                'event': 'rol_degisti',
+                'user_role': yeniRol,
+                'user_name': kullaniciAdi || 'Ziyaretçi'
+            });
+
+            arayuzuGuncelle();
+        }
+
+        function arayuzuGuncelle() {
+            var rol = localStorage.getItem('kaptan_aktif_rol') || 'guest';
+            var ad = localStorage.getItem('kaptan_aktif_ad') || '';
+            var rozet = document.getElementById('aktifRolRozet');
+
+            if (rol === 'admin') {
+                rozet.textContent = 'Yönetici (admin)';
+                rozet.className = 'rol-rozet admin-aktif';
+                document.getElementById('navGirisLi').style.display = 'none';
+                document.getElementById('navKayitLi').style.display = 'none';
+                document.getElementById('navPanelLi').style.display = 'inline-block';
+                document.getElementById('panelGitBtn').textContent = 'Admin Paneli';
+                document.getElementById('navCikisLi').style.display = 'inline-block';
+            } else if (rol === 'user') {
+                rozet.textContent = 'Müşteri (' + ad + ')';
+                rozet.className = 'rol-rozet';
+                document.getElementById('navGirisLi').style.display = 'none';
+                document.getElementById('navKayitLi').style.display = 'none';
+                document.getElementById('navPanelLi').style.display = 'inline-block';
+                document.getElementById('panelGitBtn').textContent = 'Taleplerim (Panel)';
+                document.getElementById('navCikisLi').style.display = 'inline-block';
+                document.getElementById('adSoyad').value = ad;
+                document.getElementById('epostaForm').value = localStorage.getItem('kaptan_aktif_eposta') || '';
+            } else {
+                rozet.textContent = 'Ziyaretçi (guest)';
+                rozet.className = 'rol-rozet';
+                document.getElementById('navGirisLi').style.display = 'inline-block';
+                document.getElementById('navKayitLi').style.display = 'inline-block';
+                document.getElementById('navPanelLi').style.display = 'none';
+                document.getElementById('navCikisLi').style.display = 'none';
+            }
+        }
+
+        // Modal Kontrolleri
+        function girisModalAc() {
+            modalKapat('kayitModal');
+            document.getElementById('girisHata').style.display = 'none';
+            document.getElementById('ortakGirisFormu').reset();
+            document.getElementById('girisModal').classList.add('acik');
+        }
+
+        function kayitModalAc() {
+            modalKapat('girisModal');
+            document.getElementById('kayitHata').style.display = 'none';
+            document.getElementById('kayitOlFormu').reset();
+            document.getElementById('kayitModal').classList.add('acik');
+        }
+
+        function modalKapat(id) {
+            document.getElementById(id).classList.remove('acik');
+        }
+
+        // Ortak Giriş İşlemi (Admin + Kayıtlı Müşteriler Tek Formda)
+        document.getElementById('ortakGirisFormu').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var kullaniciGirdisi = document.getElementById('girisKullanici').value.trim();
+            var sifre = document.getElementById('girisSifre').value;
+            var hataKutusu = document.getElementById('girisHata');
+
+            // 1. Admin Kontrolü (Kullanıcı adı: admin | Şifre: 100100100)
+            if (kullaniciGirdisi === 'admin' && sifre === '100100100') {
+                rolGuncelle('admin', 'Yönetici', 'admin@kaptaninsaat.com.tr');
+                modalKapat('girisModal');
+                paneliAc();
+                return;
+            }
+
+            // 2. Kayıtlı Müşteri Kontrolü
+            var uyeler = uyeleriGetir();
+            var bulunanUye = null;
+            for (var i = 0; i < uyeler.length; i++) {
+                if (uyeler[i].eposta.toLowerCase() === kullaniciGirdisi.toLowerCase() && uyeler[i].sifre === sifre) {
+                    bulunanUye = uyeler[i];
+                    break;
+                }
+            }
+
+            if (bulunanUye) {
+                rolGuncelle('user', bulunanUye.adSoyad, bulunanUye.eposta);
+                modalKapat('girisModal');
+                paneliAc();
+            } else {
+                hataKutusu.textContent = 'Kullanıcı adı/e-posta veya şifre hatalı.';
+                hataKutusu.style.display = 'block';
+            }
+        });
+
+        // Yeni Kayıt Ol İşlemi
+        document.getElementById('kayitOlFormu').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var ad = document.getElementById('kayitAd').value.trim();
+            var eposta = document.getElementById('kayitEposta').value.trim();
+            var telefon = document.getElementById('kayitTelefon').value.trim();
+            var sifre = document.getElementById('kayitSifre').value;
+            var hataKutusu = document.getElementById('kayitHata');
+
+            if (eposta.toLowerCase() === 'admin') {
+                hataKutusu.textContent = 'Bu kullanıcı adı kullanılamaz.';
+                hataKutusu.style.display = 'block';
+                return;
+            }
+
+            var uyeler = uyeleriGetir();
+            for (var i = 0; i < uyeler.length; i++) {
+                if (uyeler[i].eposta.toLowerCase() === eposta.toLowerCase()) {
+                    hataKutusu.textContent = 'Bu e-posta adresi ile daha önce kayıt olunmuş.';
+                    hataKutusu.style.display = 'block';
+                    return;
+                }
+            }
+
+            uyeler.push({
+                adSoyad: ad,
+                eposta: eposta,
+                telefon: telefon,
+                sifre: sifre
+            });
+            uyeleriKaydet(uyeler);
+
+            // GTM Kayıt Olma Olayı
+            window.dataLayer.push({
+                'event': 'yeni_uye_kaydi',
+                'user_role': 'user'
+            });
+
+            rolGuncelle('user', ad, eposta);
+            modalKapat('kayitModal');
+            paneliAc();
+        });
+
+        function cikisYap() {
+            rolGuncelle('guest', '', '');
+            siteyeDon();
+        }
+
+        // Görünüm Geçişleri
+        function paneliAc() {
+            var rol = localStorage.getItem('kaptan_aktif_rol') || 'guest';
+            if (rol === 'guest') {
+                girisModalAc();
+                return;
+            }
+
+            document.getElementById('ana-site-icerik').style.display = 'none';
+            document.getElementById('panel-alani').style.display = 'block';
+            window.scrollTo(0, 0);
+
+            if (rol === 'admin') {
+                document.getElementById('panelBaslik').textContent = 'Yönetici (Admin) Kontrol Paneli';
+                document.getElementById('panelAltBaslik').textContent = 'Gelen müşteri taleplerini ve kayıtlı üyeleri buradan yönetebilirsiniz.';
+                document.getElementById('admin-gorunumu').style.display = 'block';
+                document.getElementById('kullanici-gorunumu').style.display = 'none';
+                adminTablosunuCiz();
+            } else {
+                var ad = localStorage.getItem('kaptan_aktif_ad');
+                document.getElementById('panelBaslik').textContent = 'Müşteri Paneli - ' + ad;
+                document.getElementById('panelAltBaslik').textContent = 'Kaptan İnşaat üzerinden oluşturduğunuz taleplerin güncel durumu.';
+                document.getElementById('admin-gorunumu').style.display = 'none';
+                document.getElementById('kullanici-gorunumu').style.display = 'block';
+                kullaniciTablosunuCiz();
+            }
+        }
+
+        function siteyeDon() {
+            document.getElementById('panel-alani').style.display = 'none';
+            document.getElementById('ana-site-icerik').style.display = 'block';
+        }
+
+        function yeniTalepIcinGit() {
+            siteyeDon();
+            document.getElementById('teklif-alani').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Teklif Formu Gönderimi
+        var form = document.getElementById('teklifFormu');
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            var bugun = new Date();
+            var tarihStr = String(bugun.getDate()).padStart(2, '0') + '.' +
+                           String(bugun.getMonth() + 1).padStart(2, '0') + '.' +
+                           bugun.getFullYear();
+
+            var yeniKayit = {
+                id: Date.now(),
+                tarih: tarihStr,
+                adSoyad: document.getElementById('adSoyad').value,
+                eposta: document.getElementById('epostaForm').value,
+                telefon: document.getElementById('telefon').value,
+                konu: document.getElementById('konu').value,
+                mesaj: document.getElementById('mesaj').value || '-',
+                durum: 'Bekliyor'
+            };
+
+            var liste = talepleriGetir();
+            liste.unshift(yeniKayit);
+            talepleriKaydet(liste);
+
+            var aktifRol = localStorage.getItem('kaptan_aktif_rol') || 'guest';
+
+            window.dataLayer.push({
+                'event': 'teklif_formu_gonderildi',
+                'hizmet_turu': yeniKayit.konu,
+                'user_role': aktifRol
+            });
+
+            document.getElementById('onay-mesaji').style.display = 'block';
+            form.reset();
+        });
+
+        // Admin Tablolarını Doldurma
+        function adminTablosunuCiz() {
+            var liste = talepleriGetir();
+            var uyeler = uyeleriGetir();
+            var tbody = document.getElementById('adminTalepTablosu');
+            tbody.innerHTML = '';
+
+            var bekleyenSayi = 0;
+
+            for (var i = 0; i < liste.length; i++) {
+                var item = liste[i];
+                if (item.durum === 'Bekliyor') bekleyenSayi++;
+
+                var rozetSinif = 'durum-bekliyor';
+                if (item.durum === 'İncelendi') rozetSinif = 'durum-incelendi';
+                if (item.durum === 'Tamamlandı') rozetSinif = 'durum-tamam';
+
+                var tr = document.createElement('tr');
+                tr.innerHTML =
+                    '<td>' + item.tarih + '</td>' +
+                    '<td><strong>' + item.adSoyad + '</strong></td>' +
+                    '<td>' + item.eposta + '<br><small>' + item.telefon + '</small></td>' +
+                    '<td>' + item.konu + '</td>' +
+                    '<td>' + item.mesaj + '</td>' +
+                    '<td><span class="durum-badge ' + rozetSinif + '">' + item.durum + '</span></td>' +
+                    '<td>' +
+                        '<select class="islem-select" onchange="durumDegistir(' + item.id + ', this.value)">' +
+                            '<option value="Bekliyor" ' + (item.durum === 'Bekliyor' ? 'selected' : '') + '>Bekliyor</option>' +
+                            '<option value="İncelendi" ' + (item.durum === 'İncelendi' ? 'selected' : '') + '>İncelendi</option>' +
+                            '<option value="Tamamlandı" ' + (item.durum === 'Tamamlandı' ? 'selected' : '') + '>Tamamlandı</option>' +
+                        '</select>' +
+                        '<button type="button" class="sil-btn" onclick="talepSil(' + item.id + ')">Sil</button>' +
+                    '</td>';
+                tbody.appendChild(tr);
+            }
+
+            var uyeTbody = document.getElementById('adminUyeTablosu');
+            uyeTbody.innerHTML = '';
+            for (var j = 0; j < uyeler.length; j++) {
+                var u = uyeler[j];
+                var uTr = document.createElement('tr');
+                uTr.innerHTML =
+                    '<td><strong>' + u.adSoyad + '</strong></td>' +
+                    '<td>' + u.eposta + '</td>' +
+                    '<td>' + u.telefon + '</td>' +
+                    '<td><span class="durum-badge durum-incelendi">Müşteri (user)</span></td>';
+                uyeTbody.appendChild(uTr);
+            }
+
+            document.getElementById('statToplam').textContent = liste.length;
+            document.getElementById('statBekleyen').textContent = bekleyenSayi;
+            document.getElementById('statUye').textContent = uyeler.length;
+        }
+
+        function durumDegistir(id, yeniDurum) {
+            var liste = talepleriGetir();
+            for (var i = 0; i < liste.length; i++) {
+                if (liste[i].id === id) {
+                    liste[i].durum = yeniDurum;
+                    break;
+                }
+            }
+            talepleriKaydet(liste);
+            adminTablosunuCiz();
+        }
+
+        function talepSil(id) {
+            var liste = talepleriGetir().filter(function(item) {
+                return item.id !== id;
+            });
+            talepleriKaydet(liste);
+            adminTablosunuCiz();
+        }
+
+        // Kullanıcı Tablosunu Doldurma
+        function kullaniciTablosunuCiz() {
+            var liste = talepleriGetir();
+            var kullaniciMail = localStorage.getItem('kaptan_aktif_eposta');
+            var tbody = document.getElementById('kullaniciTalepTablosu');
+            tbody.innerHTML = '';
+
+            var filtrelenmis = liste.filter(function(item) {
+                return item.eposta.toLowerCase() === kullaniciMail.toLowerCase();
+            });
+
+            if (filtrelenmis.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#6b7280;">Henüz oluşturulmuş bir talebiniz bulunmuyor.</td></tr>';
+                return;
+            }
+
+            for (var i = 0; i < filtrelenmis.length; i++) {
+                var item = filtrelenmis[i];
+                var rozetSinif = 'durum-bekliyor';
+                if (item.durum === 'İncelendi') rozetSinif = 'durum-incelendi';
+                if (item.durum === 'Tamamlandı') rozetSinif = 'durum-tamam';
+
+                var tr = document.createElement('tr');
+                tr.innerHTML =
+                    '<td>' + item.tarih + '</td>' +
+                    '<td><strong>' + item.konu + '</strong></td>' +
+                    '<td>' + item.telefon + '</td>' +
+                    '<td>' + item.mesaj + '</td>' +
+                    '<td><span class="durum-badge ' + rozetSinif + '">' + item.durum + '</span></td>';
+                tbody.appendChild(tr);
+            }
+        }
+
+        // Sayfa Yüklendiğinde Mevcut Rolü GTM'e Bildir
+        window.addEventListener('DOMContentLoaded', function() {
+            var mevcutRol = localStorage.getItem('kaptan_aktif_rol') || 'guest';
+            window.dataLayer.push({
+                'event': 'sayfa_yuklendi_rol',
+                'user_role': mevcutRol
+            });
+            arayuzuGuncelle();
+        });
+    </script>
+</body>
+</html>
