@@ -1049,8 +1049,13 @@
                 </div>
 
                 <div class="panel-kart">
-                    <h3 style="margin-bottom:6px; color:#1b2430;">Gelen Müşteri Keşif ve Teklif Talepleri</h3>
-                    <p style="font-size:13px; color:#6b7280;">Web sitesi üzerinden gönderilen tüm formlar burada listelenir. Durum güncelleyebilir veya kayıt silebilirsiniz.</p>
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                        <div>
+                            <h3 style="margin-bottom:4px; color:#1b2430;">Gelen Müşteri Keşif ve Teklif Talepleri</h3>
+                            <p style="font-size:13px; color:#6b7280;">Tüm cihazlardan gönderilen formlar bulut veritabanından canlı çekilir.</p>
+                        </div>
+                        <button type="button" class="btn-panel" onclick="adminTablosunuCiz()">Listeyi Yenile</button>
+                    </div>
                     <table>
                         <thead>
                             <tr>
@@ -1063,13 +1068,15 @@
                                 <th>Yönetici İşlemi</th>
                             </tr>
                         </thead>
-                        <tbody id="adminTalepTablosu"></tbody>
+                        <tbody id="adminTalepTablosu">
+                            <tr><td colspan="7" style="text-align:center; color:#6b7280;">Veriler yükleniyor...</td></tr>
+                        </tbody>
                     </table>
                 </div>
 
                 <div class="panel-kart">
                     <h3 style="margin-bottom:6px; color:#1b2430;">Sisteme Kayıtlı Üyeler</h3>
-                    <p style="font-size:13px; color:#6b7280;">Kayıt Ol formundan hesap oluşturan kullanıcılar.</p>
+                    <p style="font-size:13px; color:#6b7280;">Kayıt Ol formundan hesap oluşturan tüm kullanıcılar.</p>
                     <table>
                         <thead>
                             <tr>
@@ -1079,7 +1086,9 @@
                                 <th>Rol</th>
                             </tr>
                         </thead>
-                        <tbody id="adminUyeTablosu"></tbody>
+                        <tbody id="adminUyeTablosu">
+                            <tr><td colspan="4" style="text-align:center; color:#6b7280;">Veriler yükleniyor...</td></tr>
+                        </tbody>
                     </table>
                 </div>
             </div>
@@ -1104,7 +1113,9 @@
                                 <th>Başvuru Durumu</th>
                             </tr>
                         </thead>
-                        <tbody id="kullaniciTalepTablosu"></tbody>
+                        <tbody id="kullaniciTalepTablosu">
+                            <tr><td colspan="5" style="text-align:center; color:#6b7280;">Veriler yükleniyor...</td></tr>
+                        </tbody>
                     </table>
                 </div>
             </div>
@@ -1220,69 +1231,49 @@
     </footer>
 
     <!-- =========================================================
-         JAVASCRIPT: KAYIT OL, TEK GİRİŞ EKRANI, ROL YÖNETİMİ VE GTM
+         JAVASCRIPT: FIREBASE REALTIME DATABASE, ROL YÖNETİMİ VE GTM
          ========================================================= -->
     <script>
         window.dataLayer = window.dataLayer || [];
+        var FIREBASE_URL = "https://kaptan-insaat-default-rtdb.firebaseio.com";
 
-        // Varsayılan Örnek Talepler
-        var varsayilanTalepler = [
-            {
-                id: 101,
-                tarih: "08.12.2026",
-                adSoyad: "Mehmet Demir",
-                eposta: "mehmet.demir@gmail.com",
-                telefon: "0535 418 72 90",
-                konu: "Kentsel Dönüşüm",
-                mesaj: "Çankaya'daki 12 daireli apartmanımız için ön keşif istiyoruz.",
-                durum: "İncelendi"
-            },
-            {
-                id: 102,
-                tarih: "09.12.2026",
-                adSoyad: "Ayşe Kaya",
-                eposta: "ayse.kaya@gmail.com",
-                telefon: "0542 894 16 35",
-                konu: "Konut Satın Alma",
-                mesaj: "Kaptan İncek Villaları için fiyat listesi alabilir miyim?",
-                durum: "Bekliyor"
+        // Firebase Veritabanı Yardımcıları
+        async function firebaseVeriGetir(yol) {
+            var res = await fetch(FIREBASE_URL + "/" + yol + ".json");
+            var data = await res.json();
+            if (!data) return [];
+            var liste = [];
+            for (var key in data) {
+                if (data.hasOwnProperty(key)) {
+                    var kayit = data[key];
+                    kayit.fbKey = key;
+                    liste.push(kayit);
+                }
             }
-        ];
-
-        // Varsayılan Örnek Üyeler
-        var varsayilanUyeler = [
-            {
-                adSoyad: "Mehmet Demir",
-                eposta: "mehmet.demir@gmail.com",
-                telefon: "0535 418 72 90",
-                sifre: "1234"
-            }
-        ];
-
-        function talepleriGetir() {
-            var kayitli = localStorage.getItem('kaptan_talepler');
-            if (!kayitli) {
-                localStorage.setItem('kaptan_talepler', JSON.stringify(varsayilanTalepler));
-                return varsayilanTalepler;
-            }
-            return JSON.parse(kayitli);
+            return liste;
         }
 
-        function talepleriKaydet(liste) {
-            localStorage.setItem('kaptan_talepler', JSON.stringify(liste));
+        async function firebaseVeriEkle(yol, veri) {
+            var res = await fetch(FIREBASE_URL + "/" + yol + ".json", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(veri)
+            });
+            return await res.json();
         }
 
-        function uyeleriGetir() {
-            var kayitli = localStorage.getItem('kaptan_uyeler');
-            if (!kayitli) {
-                localStorage.setItem('kaptan_uyeler', JSON.stringify(varsayilanUyeler));
-                return varsayilanUyeler;
-            }
-            return JSON.parse(kayitli);
+        async function firebaseVeriGuncelle(yol, fbKey, parca) {
+            await fetch(FIREBASE_URL + "/" + yol + "/" + fbKey + ".json", {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(parca)
+            });
         }
 
-        function uyeleriKaydet(liste) {
-            localStorage.setItem('kaptan_uyeler', JSON.stringify(liste));
+        async function firebaseVeriSil(yol, fbKey) {
+            await fetch(FIREBASE_URL + "/" + yol + "/" + fbKey + ".json", {
+                method: "DELETE"
+            });
         }
 
         // Rol Güncelleme ve GTM dataLayer Aktarımı
@@ -1352,12 +1343,13 @@
             document.getElementById(id).classList.remove('acik');
         }
 
-        // Ortak Giriş İşlemi (Admin + Kayıtlı Müşteriler Tek Formda)
-        document.getElementById('ortakGirisFormu').addEventListener('submit', function(e) {
+        // Ortak Giriş İşlemi (Admin + Buluttaki Kayıtlı Müşteriler)
+        document.getElementById('ortakGirisFormu').addEventListener('submit', async function(e) {
             e.preventDefault();
             var kullaniciGirdisi = document.getElementById('girisKullanici').value.trim();
             var sifre = document.getElementById('girisSifre').value;
             var hataKutusu = document.getElementById('girisHata');
+            var btn = document.getElementById('girisSubmitBtn');
 
             // 1. Admin Kontrolü (Kullanıcı adı: admin | Şifre: 100100100)
             if (kullaniciGirdisi === 'admin' && sifre === '100100100') {
@@ -1367,34 +1359,45 @@
                 return;
             }
 
-            // 2. Kayıtlı Müşteri Kontrolü
-            var uyeler = uyeleriGetir();
-            var bulunanUye = null;
-            for (var i = 0; i < uyeler.length; i++) {
-                if (uyeler[i].eposta.toLowerCase() === kullaniciGirdisi.toLowerCase() && uyeler[i].sifre === sifre) {
-                    bulunanUye = uyeler[i];
-                    break;
+            // 2. Firebase Üzerinden Müşteri Kontrolü
+            btn.disabled = true;
+            btn.textContent = 'Kontrol ediliyor...';
+            try {
+                var uyeler = await firebaseVeriGetir('uyeler');
+                var bulunanUye = null;
+                for (var i = 0; i < uyeler.length; i++) {
+                    if (uyeler[i].eposta && uyeler[i].eposta.toLowerCase() === kullaniciGirdisi.toLowerCase() && uyeler[i].sifre === sifre) {
+                        bulunanUye = uyeler[i];
+                        break;
+                    }
                 }
-            }
 
-            if (bulunanUye) {
-                rolGuncelle('user', bulunanUye.adSoyad, bulunanUye.eposta);
-                modalKapat('girisModal');
-                paneliAc();
-            } else {
-                hataKutusu.textContent = 'Kullanıcı adı/e-posta veya şifre hatalı.';
+                if (bulunanUye) {
+                    rolGuncelle('user', bulunanUye.adSoyad, bulunanUye.eposta);
+                    modalKapat('girisModal');
+                    paneliAc();
+                } else {
+                    hataKutusu.textContent = 'Kullanıcı adı/e-posta veya şifre hatalı.';
+                    hataKutusu.style.display = 'block';
+                }
+            } catch (err) {
+                hataKutusu.textContent = 'Bağlantı hatası oluştu, tekrar deneyin.';
                 hataKutusu.style.display = 'block';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Giriş Yap';
             }
         });
 
-        // Yeni Kayıt Ol İşlemi
-        document.getElementById('kayitOlFormu').addEventListener('submit', function(e) {
+        // Yeni Kayıt Ol İşlemi (Firebase Bulut Veritabanına Kaydeder)
+        document.getElementById('kayitOlFormu').addEventListener('submit', async function(e) {
             e.preventDefault();
             var ad = document.getElementById('kayitAd').value.trim();
             var eposta = document.getElementById('kayitEposta').value.trim();
             var telefon = document.getElementById('kayitTelefon').value.trim();
             var sifre = document.getElementById('kayitSifre').value;
             var hataKutusu = document.getElementById('kayitHata');
+            var btn = document.getElementById('kayitSubmitBtn');
 
             if (eposta.toLowerCase() === 'admin') {
                 hataKutusu.textContent = 'Bu kullanıcı adı kullanılamaz.';
@@ -1402,32 +1405,43 @@
                 return;
             }
 
-            var uyeler = uyeleriGetir();
-            for (var i = 0; i < uyeler.length; i++) {
-                if (uyeler[i].eposta.toLowerCase() === eposta.toLowerCase()) {
-                    hataKutusu.textContent = 'Bu e-posta adresi ile daha önce kayıt olunmuş.';
-                    hataKutusu.style.display = 'block';
-                    return;
+            btn.disabled = true;
+            btn.textContent = 'Kaydediliyor...';
+
+            try {
+                var uyeler = await firebaseVeriGetir('uyeler');
+                for (var i = 0; i < uyeler.length; i++) {
+                    if (uyeler[i].eposta && uyeler[i].eposta.toLowerCase() === eposta.toLowerCase()) {
+                        hataKutusu.textContent = 'Bu e-posta adresi ile daha önce kayıt olunmuş.';
+                        hataKutusu.style.display = 'block';
+                        btn.disabled = false;
+                        btn.textContent = 'Kayıt Ol ve Giriş Yap';
+                        return;
+                    }
                 }
+
+                await firebaseVeriEkle('uyeler', {
+                    adSoyad: ad,
+                    eposta: eposta,
+                    telefon: telefon,
+                    sifre: sifre
+                });
+
+                window.dataLayer.push({
+                    'event': 'yeni_uye_kaydi',
+                    'user_role': 'user'
+                });
+
+                rolGuncelle('user', ad, eposta);
+                modalKapat('kayitModal');
+                paneliAc();
+            } catch (err) {
+                hataKutusu.textContent = 'Kayıt sırasında bağlantı hatası oluştu.';
+                hataKutusu.style.display = 'block';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Kayıt Ol ve Giriş Yap';
             }
-
-            uyeler.push({
-                adSoyad: ad,
-                eposta: eposta,
-                telefon: telefon,
-                sifre: sifre
-            });
-            uyeleriKaydet(uyeler);
-
-            // GTM Kayıt Olma Olayı
-            window.dataLayer.push({
-                'event': 'yeni_uye_kaydi',
-                'user_role': 'user'
-            });
-
-            rolGuncelle('user', ad, eposta);
-            modalKapat('kayitModal');
-            paneliAc();
         });
 
         function cikisYap() {
@@ -1473,10 +1487,13 @@
             document.getElementById('teklif-alani').scrollIntoView({ behavior: 'smooth' });
         }
 
-        // Teklif Formu Gönderimi
+        // Teklif Formu Gönderimi (Firebase Veritabanına Yazar)
         var form = document.getElementById('teklifFormu');
-        form.addEventListener('submit', function(e) {
+        form.addEventListener('submit', async function(e) {
             e.preventDefault();
+            var btn = document.getElementById('formGonderBtn');
+            btn.disabled = true;
+            btn.textContent = 'Gönderiliyor...';
 
             var bugun = new Date();
             var tarihStr = String(bugun.getDate()).padStart(2, '0') + '.' +
@@ -1484,7 +1501,6 @@
                            bugun.getFullYear();
 
             var yeniKayit = {
-                id: Date.now(),
                 tarih: tarihStr,
                 adSoyad: document.getElementById('adSoyad').value,
                 eposta: document.getElementById('epostaForm').value,
@@ -1494,69 +1510,85 @@
                 durum: 'Bekliyor'
             };
 
-            var liste = talepleriGetir();
-            liste.unshift(yeniKayit);
-            talepleriKaydet(liste);
+            try {
+                await firebaseVeriEkle('talepler', yeniKayit);
 
-            var aktifRol = localStorage.getItem('kaptan_aktif_rol') || 'guest';
+                var aktifRol = localStorage.getItem('kaptan_aktif_rol') || 'guest';
 
-            window.dataLayer.push({
-                'event': 'teklif_formu_gonderildi',
-                'hizmet_turu': yeniKayit.konu,
-                'user_role': aktifRol
-            });
+                window.dataLayer.push({
+                    'event': 'teklif_formu_gonderildi',
+                    'hizmet_turu': yeniKayit.konu,
+                    'user_role': aktifRol
+                });
 
-            document.getElementById('onay-mesaji').style.display = 'block';
-            form.reset();
+                document.getElementById('onay-mesaji').style.display = 'block';
+                form.reset();
+            } catch (err) {
+                alert('Talep gönderilirken bağlantı hatası oluştu.');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Talebi Gönder';
+            }
         });
 
-        // Admin Tablolarını Doldurma
-        function adminTablosunuCiz() {
-            var liste = talepleriGetir();
-            var uyeler = uyeleriGetir();
+        // Admin Tablolarını Buluttan Çekip Doldurma
+        async function adminTablosunuCiz() {
             var tbody = document.getElementById('adminTalepTablosu');
-            tbody.innerHTML = '';
+            var uyeTbody = document.getElementById('adminUyeTablosu');
+            tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#6b7280;">Veriler buluttan yükleniyor...</td></tr>';
+            uyeTbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#6b7280;">Üyeler yükleniyor...</td></tr>';
 
+            var liste = (await firebaseVeriGetir('talepler')).reverse();
+            var uyeler = (await firebaseVeriGetir('uyeler')).reverse();
+
+            tbody.innerHTML = '';
             var bekleyenSayi = 0;
 
-            for (var i = 0; i < liste.length; i++) {
-                var item = liste[i];
-                if (item.durum === 'Bekliyor') bekleyenSayi++;
+            if (liste.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#6b7280;">Henüz gelen bir teklif talebi yok.</td></tr>';
+            } else {
+                for (var i = 0; i < liste.length; i++) {
+                    var item = liste[i];
+                    if (item.durum === 'Bekliyor') bekleyenSayi++;
 
-                var rozetSinif = 'durum-bekliyor';
-                if (item.durum === 'İncelendi') rozetSinif = 'durum-incelendi';
-                if (item.durum === 'Tamamlandı') rozetSinif = 'durum-tamam';
+                    var rozetSinif = 'durum-bekliyor';
+                    if (item.durum === 'İncelendi') rozetSinif = 'durum-incelendi';
+                    if (item.durum === 'Tamamlandı') rozetSinif = 'durum-tamam';
 
-                var tr = document.createElement('tr');
-                tr.innerHTML =
-                    '<td>' + item.tarih + '</td>' +
-                    '<td><strong>' + item.adSoyad + '</strong></td>' +
-                    '<td>' + item.eposta + '<br><small>' + item.telefon + '</small></td>' +
-                    '<td>' + item.konu + '</td>' +
-                    '<td>' + item.mesaj + '</td>' +
-                    '<td><span class="durum-badge ' + rozetSinif + '">' + item.durum + '</span></td>' +
-                    '<td>' +
-                        '<select class="islem-select" onchange="durumDegistir(' + item.id + ', this.value)">' +
-                            '<option value="Bekliyor" ' + (item.durum === 'Bekliyor' ? 'selected' : '') + '>Bekliyor</option>' +
-                            '<option value="İncelendi" ' + (item.durum === 'İncelendi' ? 'selected' : '') + '>İncelendi</option>' +
-                            '<option value="Tamamlandı" ' + (item.durum === 'Tamamlandı' ? 'selected' : '') + '>Tamamlandı</option>' +
-                        '</select>' +
-                        '<button type="button" class="sil-btn" onclick="talepSil(' + item.id + ')">Sil</button>' +
-                    '</td>';
-                tbody.appendChild(tr);
+                    var tr = document.createElement('tr');
+                    tr.innerHTML =
+                        '<td>' + item.tarih + '</td>' +
+                        '<td><strong>' + item.adSoyad + '</strong></td>' +
+                        '<td>' + item.eposta + '<br><small>' + item.telefon + '</small></td>' +
+                        '<td>' + item.konu + '</td>' +
+                        '<td>' + item.mesaj + '</td>' +
+                        '<td><span class="durum-badge ' + rozetSinif + '">' + item.durum + '</span></td>' +
+                        '<td>' +
+                            '<select class="islem-select" onchange="durumDegistir(\'' + item.fbKey + '\', this.value)">' +
+                                '<option value="Bekliyor" ' + (item.durum === 'Bekliyor' ? 'selected' : '') + '>Bekliyor</option>' +
+                                '<option value="İncelendi" ' + (item.durum === 'İncelendi' ? 'selected' : '') + '>İncelendi</option>' +
+                                '<option value="Tamamlandı" ' + (item.durum === 'Tamamlandı' ? 'selected' : '') + '>Tamamlandı</option>' +
+                            '</select>' +
+                            '<button type="button" class="sil-btn" onclick="talepSil(\'' + item.fbKey + '\')">Sil</button>' +
+                        '</td>';
+                    tbody.appendChild(tr);
+                }
             }
 
-            var uyeTbody = document.getElementById('adminUyeTablosu');
             uyeTbody.innerHTML = '';
-            for (var j = 0; j < uyeler.length; j++) {
-                var u = uyeler[j];
-                var uTr = document.createElement('tr');
-                uTr.innerHTML =
-                    '<td><strong>' + u.adSoyad + '</strong></td>' +
-                    '<td>' + u.eposta + '</td>' +
-                    '<td>' + u.telefon + '</td>' +
-                    '<td><span class="durum-badge durum-incelendi">Müşteri (user)</span></td>';
-                uyeTbody.appendChild(uTr);
+            if (uyeler.length === 0) {
+                uyeTbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#6b7280;">Henüz kayıtlı üye yok.</td></tr>';
+            } else {
+                for (var j = 0; j < uyeler.length; j++) {
+                    var u = uyeler[j];
+                    var uTr = document.createElement('tr');
+                    uTr.innerHTML =
+                        '<td><strong>' + u.adSoyad + '</strong></td>' +
+                        '<td>' + u.eposta + '</td>' +
+                        '<td>' + u.telefon + '</td>' +
+                        '<td><span class="durum-badge durum-incelendi">Müşteri (user)</span></td>';
+                    uyeTbody.appendChild(uTr);
+                }
             }
 
             document.getElementById('statToplam').textContent = liste.length;
@@ -1564,35 +1596,27 @@
             document.getElementById('statUye').textContent = uyeler.length;
         }
 
-        function durumDegistir(id, yeniDurum) {
-            var liste = talepleriGetir();
-            for (var i = 0; i < liste.length; i++) {
-                if (liste[i].id === id) {
-                    liste[i].durum = yeniDurum;
-                    break;
-                }
-            }
-            talepleriKaydet(liste);
+        async function durumDegistir(fbKey, yeniDurum) {
+            await firebaseVeriGuncelle('talepler', fbKey, { durum: yeniDurum });
             adminTablosunuCiz();
         }
 
-        function talepSil(id) {
-            var liste = talepleriGetir().filter(function(item) {
-                return item.id !== id;
-            });
-            talepleriKaydet(liste);
+        async function talepSil(fbKey) {
+            await firebaseVeriSil('talepler', fbKey);
             adminTablosunuCiz();
         }
 
-        // Kullanıcı Tablosunu Doldurma
-        function kullaniciTablosunuCiz() {
-            var liste = talepleriGetir();
-            var kullaniciMail = localStorage.getItem('kaptan_aktif_eposta');
+        // Kullanıcı Tablosunu Buluttan Çekip Doldurma
+        async function kullaniciTablosunuCiz() {
             var tbody = document.getElementById('kullaniciTalepTablosu');
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#6b7280;">Talepleriniz yükleniyor...</td></tr>';
+
+            var liste = (await firebaseVeriGetir('talepler')).reverse();
+            var kullaniciMail = localStorage.getItem('kaptan_aktif_eposta') || '';
             tbody.innerHTML = '';
 
             var filtrelenmis = liste.filter(function(item) {
-                return item.eposta.toLowerCase() === kullaniciMail.toLowerCase();
+                return item.eposta && item.eposta.toLowerCase() === kullaniciMail.toLowerCase();
             });
 
             if (filtrelenmis.length === 0) {
